@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ========================================
+   ROOT TOKENS (Raw Design Values)
+======================================== */
+
+:root {
+
+  /* ========== COLORS (RGB only) ========== */
+
+  --background: 247 245 242;      /* #F7F5F2 */
+  --nav: 244 241 236;             /* #F4F1EC */
+  --section-soft: 213 222 197;    /* #D5DEC5 */
+  --card: 239 231 222;            /* #EFE7DE */
+
+  --primary: 76 122 107;          /* #4C7A6B */
+  --primary-hover: 63 103 90;
+  --primary-active: 52 86 76;
+
+  --heading: 28 28 28;            /* Near black */
+  --body: 59 59 59;
+  --muted: 107 107 107;
+
+  /* ========== SPACING ========== */
+
+  --section-space: 100px;
+
+  /* ========== RADIUS ========== */
+
+  --radius-lg: 16px;
+
+  /* ========== SHADOWS ========== */
+
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-medium: 0 8px 24px rgba(0,0,0,0.8);
+}
+
+
+/* ========================================
+   TAILWIND THEME TOKENS (Semantic Mapping)
+======================================== */
+
+@theme inline {
+
+  /* ========== COLORS ========== */
+
+  --color-background: rgb(var(--background));
+  --color-nav: rgb(var(--nav));
+  --color-section-soft: rgb(var(--section-soft));
+  --color-card: rgb(var(--card));
+
+  --color-primary: rgb(var(--primary));
+  --color-primary-hover: rgb(var(--primary-hover));
+  --color-primary-active: rgb(var(--primary-active));
+
+  --color-heading: rgb(var(--heading));
+  --color-body: rgb(var(--body));
+  --color-muted: rgb(var(--muted));
+
+  /* ========== SPACING ========== */
+
+  --spacing-section: var(--section-space);
+
+  /* ========== RADIUS ========== */
+
+  --radius-lg: var(--radius-lg);
+
+  /* ========== SHADOWS ========== */
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-medium: var(--shadow-medium);
+
+  /* ========== FONTS ========== */
+  /* IMPORTANT: These must come from next/font variables */
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-body);
+}
+
+
+/* ========================================
+   BASE STYLES
+======================================== */
+
+@layer base {
+
+  html {
+    @apply bg-background text-body;
+  }
+
+  body {
+    @apply font-sans text-base leading-[1.7] antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-heading text-heading leading-[1.2];
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl font-semibold;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-semibold;
+  }
+
+  h3 {
+    @apply text-2xl font-medium;
+  }
+
+}
+
+
+/* ========================================
+   COMPONENTS
+======================================== */
+
+@layer components {
+
+  .section {
+    @apply py-section;
+  }
+
+  .card {
+    @apply bg-card rounded-lg shadow-soft p-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           px-6 py-3
+           rounded-lg
+           bg-primary
+           text-white
+           shadow-soft
+           transition-colors duration-200;
+  }
+
+  .btn-primary:hover {
+    background-color: rgb(var(--primary-hover));
+  }
+
+  .btn-primary:active {
+    background-color: rgb(var(--primary-active));
+  }
+}
